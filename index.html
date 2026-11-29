@@ -8,7 +8,12 @@
 <meta name="description" content="Undangan pernikahan Tasya & Bayu · Sabtu, 19 Desember 2026 · Pekanbaru">
 <meta property="og:title" content="The Wedding of Tasya & Bayu">
 <meta property="og:description" content="Sabtu, 19 Desember 2026 · New Hollywood Hotel, Pekanbaru">
-<meta property="og:image" content="img/penutup.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ikandepanrumah-del.github.io/tasya-bayu/">
+<meta property="og:image" content="https://ikandepanrumah-del.github.io/tasya-bayu/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -46,14 +51,15 @@ section{position:relative;padding:72px 28px;text-align:center}
 .card{background:var(--krem);color:var(--ink);border-radius:180px 180px 24px 24px;padding:64px 26px 40px;position:relative;overflow:hidden;
   box-shadow:0 20px 40px rgba(0,0,0,.25)}
 .card .title{color:var(--hijau)}
-.card .label{color:#9b7b35}
+.card .label{color:#6f531a}
+.card .rule{color:#a8873f}
 .card.soft{border-radius:24px}
 .on-dark{padding:56px 18px}
 
 /* Pita songket */
 /* Pita songket menumpang di antara dua bagian, tanpa latar sendiri */
-.band{position:relative;z-index:5;height:38px;margin:-19px 0;background:url(img/songket-band.png) left center/auto 100% repeat-x;pointer-events:none}
-.side{position:absolute;top:0;bottom:0;width:30px;background:url(img/songket-side.png) center top/100% auto repeat-y;z-index:1}
+.band{position:relative;z-index:5;height:38px;margin:-19px 0;background:url(img/songket-band.webp) left center/auto 100% repeat-x;pointer-events:none}
+.side{position:absolute;top:0;bottom:0;width:30px;background:url(img/songket-side.webp) center top/100% auto repeat-y;z-index:1}
 .side.l{left:0}.side.r{right:0;transform:scaleX(-1)}
 
 /* Garis pemisah emas dengan belah ketupat */
@@ -79,7 +85,7 @@ section{position:relative;padding:72px 28px;text-align:center}
 /* ---------- COVER ---------- */
 #cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;background:#0b2619;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
 #cover.open{transform:translateY(-100%)}
-#cover .inner{width:100%;max-width:480px;position:relative;overflow:hidden;background:url(img/scene.jpg) center/cover}
+#cover .inner{width:100%;max-width:480px;position:relative;overflow:hidden;background:url(img/scene.webp) center/cover}
 #cover .panel{position:absolute;inset:4% 8% 0;border-radius:999px 999px 0 0;background:var(--hijau);border:2px solid var(--emas);border-bottom:0;
   display:flex;flex-direction:column;align-items:center;padding:16% 22px 0;text-align:center;color:var(--krem);overflow:hidden}
 #cover .panel::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,162,83,.4);border-radius:inherit;border-bottom:0;pointer-events:none}
@@ -88,13 +94,13 @@ section{position:relative;padding:72px 28px;text-align:center}
 #cover .names{font-family:var(--display);font-size:2rem;color:var(--emas-2);text-transform:uppercase;letter-spacing:.03em;margin:10px 0 6px}
 #cover .guest{margin:26px 0 16px}
 #cover .guest b{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem;margin-top:4px;color:#fff}
-#cover .bouquet{position:absolute;left:-30%;right:-30%;bottom:0;height:34%;background:url(img/bunga.jpg) center bottom/cover;
+#cover .bouquet{position:absolute;left:-30%;right:-30%;bottom:0;height:34%;background:url(img/bunga.webp) center bottom/cover;
   -webkit-mask:linear-gradient(transparent,#000 35%);mask:linear-gradient(transparent,#000 35%);pointer-events:none}
 #cover .content{position:relative;z-index:2}
 
 /* ---------- PEMBUKA (pemandangan) ---------- */
 #scene{padding:0;height:100svh;min-height:560px;max-height:900px;overflow:hidden;background:#d7e0c5}
-#scene .bg{position:absolute;inset:0;background:url(img/scene.jpg) center bottom/cover;animation:kenburns 24s ease-in-out infinite alternate}
+#scene .bg{position:absolute;inset:0;background:url(img/scene.webp) center bottom/cover;animation:kenburns 24s ease-in-out infinite alternate}
 #scene .hint{position:absolute;left:0;right:0;bottom:22px;color:var(--hijau);font-family:var(--display);font-size:.7rem;letter-spacing:.3em;animation:bob 2s infinite}
 #scene .top{position:absolute;top:8%;left:0;right:0;color:var(--hijau)}
 #scene .top .script{font-size:3.2rem}
@@ -147,7 +153,7 @@ section{position:relative;padding:72px 28px;text-align:center}
 .cd b{display:block;font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.1;color:var(--emas-2);font-variant-numeric:tabular-nums}
 .cd span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase}
 .divider-bunga{position:relative;height:250px;margin:10px -28px -72px;
-  background:url(img/bunga-l.png) left bottom/auto 100% no-repeat,url(img/bunga-r.png) right bottom/auto 100% no-repeat}
+  background:url(img/bunga-l.webp) left bottom/auto 100% no-repeat,url(img/bunga-r.webp) right bottom/auto 100% no-repeat}
 
 /* ---------- Acara ---------- */
 .day .script{font-size:3.6rem;color:var(--hijau)}
@@ -202,7 +208,7 @@ form .btn{width:100%;justify-content:center;margin-top:22px}
 
 /* ---------- Penutup ---------- */
 #penutup{padding-bottom:0;background:var(--krem)}
-#penutup .art{margin:30px -28px 0;aspect-ratio:1/1;background:url(img/penutup.png) center bottom/contain no-repeat}
+#penutup .art{margin:30px -28px 0;aspect-ratio:1/1;background:url(img/penutup.webp) center bottom/contain no-repeat}
 #penutup .script{font-size:3rem;color:var(--hijau)}
 footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font-size:.7rem;letter-spacing:.3em;padding:22px;text-align:center}
 
@@ -218,10 +224,10 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 /* Satu lapis latar tetap di belakang layar: tidak terpotong per bagian & tidak diperbesar */
 .wrap,.dark{background:transparent}
 #backdrop{position:fixed;top:0;bottom:0;left:50%;width:min(480px,100%);transform:translateX(-50%);z-index:-1;
-  background:var(--hijau) url(img/bg-dark.jpg) center bottom/cover}
-.card{background:var(--krem) url(img/bg-cream.jpg) center/cover}
-#penutup{background:var(--krem) url(img/bg-cream-top.jpg) center top/100% auto no-repeat;padding:72px 44px 0}
-#penutup .art{position:relative;z-index:3;margin:10px -44px 0;aspect-ratio:auto;height:330px;background:url(img/penutup.png) center bottom/auto 100% no-repeat}
+  background:var(--hijau) url(img/bg-dark.webp) center bottom/cover}
+.card{background:var(--krem) url(img/bg-cream.webp) center/cover}
+#penutup{background:var(--krem) url(img/bg-cream-top.webp) center top/100% auto no-repeat;padding:72px 44px 0}
+#penutup .art{position:relative;z-index:3;margin:10px -44px 0;aspect-ratio:auto;height:330px;background:url(img/penutup.webp) center bottom/auto 100% no-repeat}
 #penutup .flora{z-index:4;bottom:-6px;width:58%;max-width:270px}
 #penutup .flora.l{left:-34px}#penutup .flora.r{right:-34px}
 #penutup .flora.mid{bottom:auto;top:44%;width:24%;opacity:.9}
@@ -229,8 +235,8 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 #penutup .side{z-index:2}
 /* Rangkaian bunga + payung di sudut kartu, menutupi tepi kartu */
 .flora{position:absolute;z-index:4;pointer-events:none;width:46%;max-width:210px;aspect-ratio:1/1;background:center bottom/contain no-repeat}
-.flora.l{left:-6px;bottom:14px;background-image:url(img/bunga-l.png);background-position:left bottom}
-.flora.r{right:-6px;bottom:14px;background-image:url(img/bunga-r.png);background-position:right bottom}
+.flora.l{left:-6px;bottom:14px;background-image:url(img/bunga-l.webp);background-position:left bottom}
+.flora.r{right:-6px;bottom:14px;background-image:url(img/bunga-r.webp);background-position:right bottom}
 .flora.t{top:-10px;bottom:auto;width:34%}
 .flora{animation:sway 6s ease-in-out infinite;transform-origin:bottom left}
 .flora.r{transform-origin:bottom right;animation-delay:-3s}
@@ -242,10 +248,17 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 /* Kanvas efek angin (menimpa gambar statis yang sama; kalau WebGL tidak ada, gambar statis tetap tampil) */
 .wind{position:absolute!important;inset:0;width:100%;height:100%;display:block;z-index:0!important;pointer-events:none}
 
+/* Wedding Day: variasi tanpa kartu, teks di atas ilustrasi dalam bingkai lengkung emas */
+.arch-frame{position:relative;border:1.5px solid var(--emas);border-radius:200px 200px 24px 24px;padding:70px 24px 130px;color:var(--krem);
+  background:linear-gradient(rgba(8,30,20,.55),rgba(8,30,20,.35))}
+.arch-frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,162,83,.45);border-radius:inherit;pointer-events:none}
+.arch-frame .title,.arch-frame .day .script,.arch-frame .day .date,.arch-frame .event h3,.arch-frame .venue b{color:var(--emas-2)}
+.arch-frame .small,.arch-frame p{color:var(--krem)}
+
 /* ---------- Desktop: pemandangan di kiri, undangan di kanan ---------- */
 #side{display:none}
 @media (min-width:900px){
-  #side{display:flex;position:fixed;left:0;top:0;bottom:0;right:480px;flex-direction:column;justify-content:flex-end;padding:64px;color:#fff;overflow:hidden;background:url(img/scene.jpg) center/cover}
+  #side{display:flex;position:fixed;left:0;top:0;bottom:0;right:480px;flex-direction:column;justify-content:flex-end;padding:64px;color:#fff;overflow:hidden;background:url(img/scene.webp) center/cover}
   #side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,56,38,0) 30%,rgba(17,56,38,.85))}
   #side>*{position:relative;z-index:1}
   #side .script{font-size:5rem;color:var(--emas-2)}
@@ -374,7 +387,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
   <!-- Acara -->
   <section class="on-dark dark" style="padding-top:0">
     <i class="flora l" aria-hidden="true"></i><i class="flora r" aria-hidden="true"></i>
-    <div class="card reveal">
+    <div class="arch-frame reveal">
       <div class="monogram" data-t="mono" style="font-size:3.4rem"></div>
       <div class="title" style="margin-top:14px">Wedding Day</div>
       <p class="small" style="margin-top:8px">Acara InsyaAllah akan dilaksanakan pada</p>
@@ -388,7 +401,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
         <p class="small">Bertempat di</p>
         <b data-t="venueName"></b>
         <p class="small" data-t="venueAddr"></p>
-        <a class="btn green" id="mapsBtn" target="_blank" rel="noopener" style="margin-top:16px">Google Maps</a>
+        <a class="btn" id="mapsBtn" target="_blank" rel="noopener" style="margin-top:16px">Google Maps</a>
       </div>
     </div>
   </section>
@@ -507,7 +520,7 @@ const DATA = {
   // URL Web App Google Apps Script untuk menyimpan RSVP & ucapan (lihat apps-script.gs).
   // Kosong = ucapan hanya tersimpan di HP pengirim (mode preview).
   sheetURL: "",
-  music: ""          // contoh "musik.mp3"
+  music: "musik.mp3"  // taruh file lagu bernama musik.mp3 di folder undangan; tombol musik muncul otomatis
 };
 /* ================================================================= */
 
@@ -676,10 +689,10 @@ function wind(host, src, alignY) {
     frame(0);
   }).catch(() => cv.remove());
 }
-wind($('#backdrop'), 'img/bg-dark.jpg', 1);
-wind($('#scene .bg'), 'img/scene.jpg', 1);
-wind($('#cover .inner'), 'img/scene.jpg', .5);
-if (matchMedia('(min-width:900px)').matches) wind($('#side'), 'img/scene.jpg', .5);
+wind($('#backdrop'), 'img/bg-dark.webp', 1);
+wind($('#scene .bg'), 'img/scene.webp', 1);
+wind($('#cover .inner'), 'img/scene.webp', .5);
+if (matchMedia('(min-width:900px)').matches) wind($('#side'), 'img/scene.webp', .5);
 
 /* ---------- Animasi ---------- */
 document.querySelectorAll('.petals').forEach(box => {
@@ -690,13 +703,13 @@ document.querySelectorAll('.petals').forEach(box => {
   }
 });
 const audio = $('#music');
-if (DATA.music) { audio.src = DATA.music; $('#musicBtn').style.display = 'block'; }
+if (DATA.music) { audio.preload = 'metadata'; audio.src = DATA.music; audio.addEventListener('loadedmetadata', () => $('#musicBtn').style.display = 'block'); }
 const setPlaying = on => { on ? audio.play().catch(() => {}) : audio.pause(); $('#musicBtn').classList.toggle('spin', on); };
 $('#musicBtn').addEventListener('click', () => setPlaying(audio.paused));
 $('#openBtn').addEventListener('click', () => {
   $('#cover').classList.add('open');
   document.body.classList.remove('locked');
-  if (DATA.music) setPlaying(true);
+  if (DATA.music && audio.readyState > 0) setPlaying(true);
 });
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
