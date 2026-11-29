@@ -353,7 +353,6 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
         <b data-t="venueName"></b>
         <p class="small" data-t="venueAddr"></p>
         <a class="btn green" id="mapsBtn" target="_blank" rel="noopener" style="margin-top:16px">Google Maps</a>
-        <iframe class="map" id="map" loading="lazy" title="Peta lokasi acara"></iframe>
       </div>
     </div>
   </section>
@@ -512,7 +511,6 @@ $('#events').innerHTML = DATA.events.map((e, i) => `${i ? '<div class="rule" sty
   <div class="event"><h3>${esc(e.name)}</h3><p>${esc(e.time)}</p></div>`).join('');
 const mapQ = encodeURIComponent(DATA.venue.name + ', ' + DATA.venue.addr);
 $('#mapsBtn').href = 'https://maps.google.com/?q=' + mapQ;
-$('#map').src = 'https://maps.google.com/maps?q=' + mapQ + '&output=embed';
 
 // Galeri + lightbox
 $('#gallery').innerHTML = DATA.gallery.map(src => frame(src, '✿', 'reveal zoom')).join('');
