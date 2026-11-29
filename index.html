@@ -688,6 +688,11 @@ $('#rsvpForm').addEventListener('submit', async e => {
     $('#fUcapan').value = '';
     loadWishes();
 
+  } catch { $('#formMsg').textContent = 'Gagal mengirim. Periksa koneksi lalu coba lagi.'; }
+  $('#sendBtn').disabled = false;
+});
+loadWishes();
+
 // Daftar ucapan bergulir otomatis; berhenti sebentar kalau tamu menyentuh/menggulir sendiri
 (() => {
   const box = $('#wishes');
@@ -706,10 +711,6 @@ $('#rsvpForm').addEventListener('submit', async e => {
   };
   requestAnimationFrame(step);
 })();
-  } catch { $('#formMsg').textContent = 'Gagal mengirim. Periksa koneksi lalu coba lagi.'; }
-  $('#sendBtn').disabled = false;
-});
-loadWishes();
 
 
 /* ---------- Angin: pohon & daun bergoyang, air danau beriak (WebGL) ----------
