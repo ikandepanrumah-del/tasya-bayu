@@ -221,6 +221,10 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 .on-dark{padding-bottom:110px}
 .on-dark .card{padding-bottom:120px}
 
+
+/* Kanvas efek angin (menimpa gambar statis yang sama; kalau WebGL tidak ada, gambar statis tetap tampil) */
+.wind{position:absolute!important;inset:0;width:100%;height:100%;display:block;z-index:0!important;pointer-events:none}
+
 /* ---------- Desktop: pemandangan di kiri, undangan di kanan ---------- */
 #side{display:none}
 @media (min-width:900px){
@@ -601,6 +605,60 @@ $('#rsvpForm').addEventListener('submit', async e => {
   $('#sendBtn').disabled = false;
 });
 loadWishes();
+
+
+/* ---------- Angin: pohon & daun bergoyang, air danau beriak (WebGL) ----------
+   wind-mask.png: R = bobot goyang daun/pohon, G = bobot riak air, rumah = 0 (diam). */
+function wind(host, src, alignY) {
+  const cv = document.createElement('canvas'); cv.className = 'wind';
+  const gl = cv.getContext('webgl', { premultipliedAlpha: false, alpha: false });
+  if (!gl) return;
+  host.prepend(cv);
+  const sh = (type, code) => { const o = gl.createShader(type); gl.shaderSource(o, code); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;
+    uniform sampler2D img,msk;uniform float t,ay;uniform vec2 res,isz;varying vec2 v;
+    void main(){
+      float sc=max(res.x/isz.x,res.y/isz.y);vec2 d=isz*sc;
+      vec2 uv=(v*res-vec2((res.x-d.x)*.5,(res.y-d.y)*ay))/d;
+      vec4 m=texture2D(msk,uv);
+      float sway=sin(t*1.3+uv.y*14.+uv.x*4.)*.0035+sin(t*2.9+uv.y*37.+uv.x*11.)*.0014;
+      float lift=cos(t*1.1+uv.x*16.)*.0012;
+      float rip=sin(uv.y*520.+t*2.4)*.0018;
+      vec2 o=vec2(sway*m.r+rip*m.g,lift*m.r);
+      gl_FragColor=texture2D(img,clamp(uv+o,.001,.999));
+    }`));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n);
+  const tex = (unit, im) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); };
+  const load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+  Promise.all([load(src), load('img/wind-mask.png')]).then(([im, mk]) => {
+    tex(0, im); tex(1, mk);
+    gl.uniform1i(U('img'), 0); gl.uniform1i(U('msk'), 1);
+    gl.uniform2f(U('isz'), im.naturalWidth, im.naturalHeight); gl.uniform1f(U('ay'), alignY);
+    let visible = true;
+    new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(host);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frame = ms => {
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+      if (visible || !ms) { gl.uniform2f(U('res'), w, h); gl.uniform1f(U('t'), still ? 0 : ms / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      if (!still) requestAnimationFrame(frame);
+    };
+    frame(0);
+  }).catch(() => cv.remove());
+}
+wind($('#backdrop'), 'img/bg-dark.jpg', 1);
+wind($('#scene .bg'), 'img/scene.jpg', 1);
+wind($('#cover .inner'), 'img/scene.jpg', .5);
+if (matchMedia('(min-width:900px)').matches) wind($('#side'), 'img/scene.jpg', .5);
 
 /* ---------- Animasi ---------- */
 document.querySelectorAll('.petals').forEach(box => {
