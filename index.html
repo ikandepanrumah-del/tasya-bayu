@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>Undangan Tasya & Bayu</title>
 <meta name="description" content="Undangan pernikahan Tasya & Bayu · Sabtu, 19 Desember 2026 · Pekanbaru">
 <meta property="og:title" content="The Wedding of Tasya & Bayu">
@@ -50,7 +51,8 @@ section{position:relative;padding:72px 28px;text-align:center}
 .on-dark{padding:56px 18px}
 
 /* Pita songket */
-.band{height:64px;background:url(img/songket-band.png) left bottom/auto 100% repeat-x,var(--hijau) url(img/bg-dark.jpg) center/cover}
+/* Pita songket menumpang di antara dua bagian, tanpa latar sendiri */
+.band{position:relative;z-index:5;height:38px;margin:-19px 0;background:url(img/songket-band.png) left center/auto 100% repeat-x;pointer-events:none}
 .side{position:absolute;top:0;bottom:0;width:30px;background:url(img/songket-side.png) center top/100% auto repeat-y;z-index:1}
 .side.l{left:0}.side.r{right:0;transform:scaleX(-1)}
 
@@ -196,10 +198,10 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 
 
 /* Latar ilustrasi di setiap bagian (seperti contoh: hutan + rumah adat samar) */
-.wrap{background:var(--hijau) url(img/bg-dark.jpg) center/cover}
-.dark{background:var(--hijau) url(img/bg-dark.jpg) center/cover}
-.dark:nth-of-type(3n){background-position:center top}
-.dark:nth-of-type(3n+1){background-position:center bottom}
+/* Satu lapis latar tetap di belakang layar: tidak terpotong per bagian & tidak diperbesar */
+.wrap,.dark{background:transparent}
+#backdrop{position:fixed;top:0;bottom:0;left:50%;width:min(480px,100%);transform:translateX(-50%);z-index:-1;
+  background:var(--hijau) url(img/bg-dark.jpg) center bottom/cover}
 .card{background:var(--krem) url(img/bg-cream.jpg) center/cover}
 #penutup{background:var(--krem) url(img/bg-cream-top.jpg) center top/100% auto no-repeat;padding:72px 44px 0}
 #penutup .art{position:relative;z-index:3;margin:10px -44px 0;aspect-ratio:auto;height:330px;background:url(img/penutup.png) center bottom/auto 100% no-repeat}
@@ -228,6 +230,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
   #side .script{font-size:5rem;color:var(--emas-2)}
   #side .date{font-family:var(--display);font-size:1.4rem;letter-spacing:.3em}
   .wrap{margin:0 0 0 auto}
+  #backdrop{left:auto;right:0;transform:none}
   #cover .inner{max-width:none}
   #cover .panel{inset:5% calc(50% - 230px) 0}
 }
@@ -281,6 +284,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
   <div class="date" data-t="dateShort"></div>
 </aside>
 
+<div id="backdrop" aria-hidden="true"></div>
 <div class="wrap">
 
   <!-- Pembuka: pemandangan rumah adat -->
