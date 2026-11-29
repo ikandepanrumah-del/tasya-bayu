@@ -200,7 +200,12 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 .dark:nth-of-type(3n){background-position:center top}
 .dark:nth-of-type(3n+1){background-position:center bottom}
 .card{background:var(--krem) url(img/bg-cream.jpg) center/cover}
-#penutup{background:var(--krem) url(img/bg-cream.jpg) center top/cover}
+#penutup{background:var(--krem) url(img/bg-cream-top.jpg) center top/100% auto no-repeat;padding:72px 44px 0}
+#penutup .art{position:relative;z-index:3;margin:10px -44px 0;aspect-ratio:auto;height:330px;background:url(img/penutup.png) center bottom/auto 100% no-repeat}
+#penutup .flora{z-index:4;bottom:-6px;width:58%;max-width:270px}
+#penutup .flora.l{left:-34px}#penutup .flora.r{right:-34px}
+#penutup .flora.mid{bottom:auto;top:46%;width:30%;opacity:.9}
+#penutup .side{z-index:2}
 /* Rangkaian bunga + payung di sudut kartu, menutupi tepi kartu */
 .flora{position:absolute;z-index:4;pointer-events:none;width:46%;max-width:210px;aspect-ratio:1/1;background:center bottom/contain no-repeat}
 .flora.l{left:-6px;bottom:14px;background-image:url(img/bunga-l.png);background-position:left bottom}
@@ -412,6 +417,8 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 
   <!-- Penutup -->
   <section id="penutup">
+    <i class="side l"></i><i class="side r"></i>
+    <i class="flora mid l" aria-hidden="true"></i><i class="flora mid r" aria-hidden="true"></i>
     <div class="reveal stack">
       <div class="frame arch" data-photo="closing" style="max-width:300px"></div>
       <p class="lead">Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
@@ -420,6 +427,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
       <div class="script" data-t="couple"></div>
     </div>
     <div class="art reveal zoom" aria-hidden="true"></div>
+    <i class="flora l" aria-hidden="true"></i><i class="flora r" aria-hidden="true"></i>
   </section>
   <footer>WEDDING INVITATION · <span data-t="dateShort"></span></footer>
 </div>
