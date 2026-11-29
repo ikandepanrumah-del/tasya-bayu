@@ -102,10 +102,22 @@ section{position:relative;padding:72px 28px;text-align:center}
 @keyframes bob{50%{transform:translateY(6px)}}
 
 /* Kupu-kupu terbang */
-.fly{position:absolute;width:26px;height:20px;z-index:3;pointer-events:none;animation:flyPath 16s ease-in-out infinite}
+.fly{position:absolute;width:24px;height:18px;z-index:3;pointer-events:none;animation:flyL 14s ease-in-out infinite}
+.fly.r{animation-name:flyR;animation-duration:17s}
 .fly svg{width:100%;height:100%;animation:flap .25s ease-in-out infinite alternate;transform-origin:center}
 @keyframes flap{to{transform:scaleX(.35)}}
-@keyframes flyPath{0%{transform:translate(0,0)}25%{transform:translate(90px,-60px)}50%{transform:translate(160px,10px)}75%{transform:translate(60px,70px)}100%{transform:translate(0,0)}}
+/* kupu-kupu berputar di sekitar bunga lili di sudut bawah, sesekali hinggap */
+@keyframes flyL{0%,100%{transform:translate(0,0) rotate(-8deg)}20%{transform:translate(46px,-38px) rotate(10deg)}38%,46%{transform:translate(18px,22px) rotate(0)}66%{transform:translate(70px,-12px) rotate(12deg)}84%{transform:translate(30px,-50px) rotate(-6deg)}}
+@keyframes flyR{0%,100%{transform:translate(0,0) rotate(8deg)}22%{transform:translate(-50px,-30px) rotate(-10deg)}40%,48%{transform:translate(-16px,24px) rotate(0)}68%{transform:translate(-64px,-8px) rotate(-12deg)}86%{transform:translate(-24px,-46px) rotate(6deg)}}
+/* sekawanan burung melintas di atas danau */
+.flock{position:absolute;top:44%;left:0;width:90px;height:40px;z-index:2;pointer-events:none;animation:cross 26s linear infinite}
+.flock.b2{top:50%;width:60px;animation-duration:34s;animation-delay:-15s;opacity:.8}
+.flock i{position:absolute;width:12px;height:6px}
+.flock i::before{content:"";position:absolute;inset:0;border:1.4px solid #2a4334;border-color:#2a4334 transparent transparent;border-radius:50% 50% 0 0/100% 100% 0 0;
+  -webkit-mask:linear-gradient(90deg,#000 45%,transparent 45% 55%,#000 55%);animation:wing .45s ease-in-out infinite alternate}
+.flock i:nth-child(2)::before{animation-delay:-.2s}.flock i:nth-child(3)::before{animation-delay:-.1s}.flock i:nth-child(4)::before{animation-delay:-.3s}.flock i:nth-child(5)::before{animation-delay:-.15s}
+@keyframes wing{to{transform:scaleY(.25) translateY(3px)}}
+@keyframes cross{0%{transform:translate(-110px,10px)}50%{transform:translate(200px,-8px)}100%{transform:translate(520px,6px)}}
 
 /* Kelopak jatuh */
 .petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
@@ -253,7 +265,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal,.stagger>*{opacity:1!important;transform:none!important}
-  .petals,.fly{display:none}
+  .petals,.fly,.flock{display:none}
 }
 </style>
 </head>
@@ -298,8 +310,10 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
       <div class="label">The Wedding of</div>
       <div class="script" data-t="couple"></div>
     </div>
-    <div class="fly" style="left:18%;top:40%"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M13 10C9 1 1 0 2 6s7 6 11 4C9 13 4 19 8 19s5-5 5-9zm0 0c4-9 12-10 11-4s-7 6-11 4c4 3 9 9 5 9s-5-5-5-9z" fill="#c9a253" stroke="#113826" stroke-width=".7"/></svg></div>
-    <div class="fly" style="left:55%;top:58%;animation-delay:-7s;animation-duration:19s"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M13 10C9 1 1 0 2 6s7 6 11 4C9 13 4 19 8 19s5-5 5-9zm0 0c4-9 12-10 11-4s-7 6-11 4c4 3 9 9 5 9s-5-5-5-9z" fill="#e3c98b" stroke="#113826" stroke-width=".7"/></svg></div>
+        <div class="flock " aria-hidden="true"><i style="left:0px;top:14px;scale:1"></i><i style="left:16px;top:6px;scale:0.9"></i><i style="left:30px;top:18px;scale:1"></i><i style="left:46px;top:8px;scale:0.8"></i><i style="left:62px;top:20px;scale:0.9"></i></div>
+    <div class="flock b2" aria-hidden="true"><i style="left:0px;top:6px;scale:0.8"></i><i style="left:14px;top:12px;scale:0.7"></i><i style="left:28px;top:4px;scale:0.75"></i></div>
+    <div class="fly" style="left:4%;top:82%"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M13 10C9 1 1 0 2 6s7 6 11 4C9 13 4 19 8 19s5-5 5-9zm0 0c4-9 12-10 11-4s-7 6-11 4c4 3 9 9 5 9s-5-5-5-9z" fill="#c9a253" stroke="#113826" stroke-width=".7"/></svg></div>
+    <div class="fly r" style="left:82%;top:84%;animation-delay:-6s"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M13 10C9 1 1 0 2 6s7 6 11 4C9 13 4 19 8 19s5-5 5-9zm0 0c4-9 12-10 11-4s-7 6-11 4c4 3 9 9 5 9s-5-5-5-9z" fill="#e3c98b" stroke="#113826" stroke-width=".7"/></svg></div>
     <div class="hint">SCROLL ↓</div>
   </section>
 
