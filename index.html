@@ -105,7 +105,7 @@ section{position:relative;padding:72px 28px;text-align:center}
 #scene .bg{position:absolute;inset:0;background:url(img/scene.webp) center bottom/cover;animation:kenburns 24s ease-in-out infinite alternate}
 #scene .hint{position:absolute;left:0;right:0;bottom:22px;color:var(--hijau);font-family:var(--display);font-size:.7rem;letter-spacing:.3em;animation:bob 2s infinite}
 /* ---------- Animasi buka undangan: tirai hutan terbuka -> rumah -> bunga naik -> bingkai nama ---------- */
-#scene .bg{scale:1.3;transition:scale 3.6s cubic-bezier(.3,.1,.2,1) .4s}
+#scene .bg{scale:1.75;transform-origin:50% 74%;transition:scale 4.2s cubic-bezier(.25,.1,.15,1) .3s}
 body.opened #scene .bg{scale:1}
 .tirai{position:absolute;top:-4%;bottom:-4%;width:90%;z-index:6;pointer-events:none;background:center/cover no-repeat;
   transition:transform 2.8s cubic-bezier(.65,0,.25,1) .5s}
@@ -118,15 +118,22 @@ body.opened .tirai.r{transform:translateX(100%) scale(1.2)}
 .rise.l{left:-10%;background-image:url(img/bunga-l.webp);background-position:left bottom}
 .rise.r{right:-10%;background-image:url(img/bunga-r.webp);background-position:right bottom}
 body.opened .rise{opacity:1;transform:none}
-.nameframe{position:absolute;left:11%;right:11%;top:9%;z-index:4;text-align:center;color:var(--hijau);padding:46px 18px 34px;
-  border:1.5px solid var(--emas);border-radius:200px 200px 28px 28px;background:rgba(243,236,218,.88) url(img/bg-cream-top.webp) center top/cover;
-  box-shadow:0 14px 40px rgba(10,36,24,.25);opacity:0;transform:scale(.8) translateY(20px);transition:opacity 1.3s 3s,transform 1.6s cubic-bezier(.2,.8,.2,1) 3s}
-.nameframe::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,83,.5);border-radius:inherit;pointer-events:none}
+.nameframe{position:absolute;left:13%;right:13%;top:6%;z-index:4;text-align:center;color:var(--hijau);padding:30px 16px 46px;
+  border-radius:50%/42%;background:radial-gradient(ellipse at 50% 45%,#fdfaf1 55%,#f2e9d2);
+  border:1.5px solid var(--emas);box-shadow:0 0 0 7px rgba(250,246,234,.55),0 0 0 8.5px rgba(201,162,83,.55),0 18px 40px rgba(10,36,24,.28);
+  opacity:0;transform:scale(.82) translateY(24px);transition:opacity 1.3s 3.2s,transform 1.6s cubic-bezier(.2,.8,.2,1) 3.2s}
+.nameframe::before{content:"";position:absolute;inset:9px;border:2px dotted rgba(201,162,83,.75);border-radius:inherit;pointer-events:none}
 body.opened .nameframe{opacity:1;transform:none}
-.nameframe .label{color:#6f531a;font-size:.72rem}
-.nameframe .nm{font-family:var(--display);font-size:2.3rem;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;margin-top:6px}
-.nameframe .dan{font-family:var(--script);font-size:1.9rem;color:#9b7b35;line-height:1.2}
-.nameframe .dt{font-family:var(--display);font-size:.85rem;letter-spacing:.3em;margin-top:10px}
+.nameframe .mono{font-family:var(--script);font-size:2.6rem;color:var(--emas);line-height:1}
+.nameframe .mono small{font-size:.55em;margin:0 3px}
+.nameframe .label{color:#6f531a;font-size:.66rem;letter-spacing:.34em}
+.nameframe .nm{font-family:var(--display);font-size:2.25rem;line-height:1;letter-spacing:.04em;text-transform:uppercase}
+.nameframe .dan{font-family:var(--script);font-size:2.4rem;color:#9b7b35;line-height:1.05;margin:2px 0}
+.nameframe .rule{margin:10px auto;max-width:150px}
+.nameframe .dt{font-family:var(--display);font-size:.8rem;letter-spacing:.32em}
+.nameframe .sprig{position:absolute;bottom:-26px;width:38%;aspect-ratio:1/1;background:bottom/contain no-repeat;pointer-events:none}
+.nameframe .sprig.l{left:-14%;background-image:url(img/bunga-l.webp);background-position:left bottom}
+.nameframe .sprig.r{right:-14%;background-image:url(img/bunga-r.webp);background-position:right bottom}
 #scene .hint{opacity:0;transition:opacity 1s 4.4s}
 body.opened #scene .hint{opacity:1}
 @keyframes kenburns{to{transform:scale(1.1) translateY(-2%)}}
@@ -351,11 +358,15 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
   <section id="scene">
     <div class="bg"></div>
     <div class="nameframe">
+      <div class="mono" data-t="mono"></div>
+      <div class="rule"><i></i></div>
       <div class="label">The Wedding of</div>
-      <div class="nm" data-t="bride"></div>
+      <div class="nm" data-t="bride" style="margin-top:10px"></div>
       <div class="dan">dan</div>
       <div class="nm" data-t="groom"></div>
+      <div class="rule"><i></i></div>
       <div class="dt" data-t="dateShort"></div>
+      <i class="sprig l" aria-hidden="true"></i><i class="sprig r" aria-hidden="true"></i>
     </div>
     <i class="rise l" aria-hidden="true"></i><i class="rise r" aria-hidden="true"></i>
     <i class="tirai l" aria-hidden="true"></i><i class="tirai r" aria-hidden="true"></i>
@@ -695,7 +706,10 @@ function wind(host, src, alignY) {
       vec2 o=vec2(sway*m.r+rip*m.g,lift*m.r);
       gl_FragColor=texture2D(img,clamp(uv+o,.001,.999));
     }`));
-  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
+  gl.useProgram(pr);
+  cv.style.opacity = 0; cv.style.transition = 'opacity .6s';
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
@@ -715,7 +729,7 @@ function wind(host, src, alignY) {
     const frame = ms => {
       const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
-      if (visible || !ms) { gl.uniform2f(U('res'), w, h); gl.uniform1f(U('t'), still ? 0 : ms / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      if (visible || !ms) { gl.uniform2f(U('res'), w, h); gl.uniform1f(U('t'), still ? 0 : ms / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); cv.style.opacity = 1; }
       if (!still) requestAnimationFrame(frame);
     };
     frame(0);
