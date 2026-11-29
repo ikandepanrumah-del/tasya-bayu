@@ -182,7 +182,7 @@ form .btn{width:100%;justify-content:center;margin-top:22px}
 
 /* ---------- Penutup ---------- */
 #penutup{padding-bottom:0;background:var(--krem)}
-#penutup .art{margin:30px -28px 0;aspect-ratio:1/1;background:url(img/penutup.jpg) center/cover}
+#penutup .art{margin:30px -28px 0;aspect-ratio:1/1;background:url(img/penutup.png) center bottom/contain no-repeat}
 #penutup .script{font-size:3rem;color:var(--hijau)}
 footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font-size:.7rem;letter-spacing:.3em;padding:22px;text-align:center}
 
@@ -192,6 +192,25 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 @keyframes spin{to{transform:rotate(360deg)}}
 #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--hijau);color:var(--emas-2);border:1px solid var(--emas);padding:9px 18px;border-radius:999px;font-size:.82rem;opacity:0;transition:.3s;z-index:70;pointer-events:none}
 #toast.show{opacity:1}
+
+
+/* Latar ilustrasi di setiap bagian (seperti contoh: hutan + rumah adat samar) */
+.wrap{background:var(--hijau) url(img/bg-dark.jpg) center/cover}
+.dark{background:var(--hijau) url(img/bg-dark.jpg) center/cover}
+.dark:nth-of-type(3n){background-position:center top}
+.dark:nth-of-type(3n+1){background-position:center bottom}
+.card{background:var(--krem) url(img/bg-cream.jpg) center/cover}
+#penutup{background:var(--krem) url(img/bg-cream.jpg) center top/cover}
+/* Rangkaian bunga + payung di sudut kartu, menutupi tepi kartu */
+.flora{position:absolute;z-index:4;pointer-events:none;width:46%;max-width:210px;aspect-ratio:1/1;background:center bottom/contain no-repeat}
+.flora.l{left:-6px;bottom:14px;background-image:url(img/bunga-l.png);background-position:left bottom}
+.flora.r{right:-6px;bottom:14px;background-image:url(img/bunga-r.png);background-position:right bottom}
+.flora.t{top:-10px;bottom:auto;width:34%}
+.flora{animation:sway 6s ease-in-out infinite;transform-origin:bottom left}
+.flora.r{transform-origin:bottom right;animation-delay:-3s}
+@keyframes sway{50%{transform:rotate(-2deg)}}
+.on-dark{padding-bottom:110px}
+.on-dark .card{padding-bottom:120px}
 
 /* ---------- Desktop: pemandangan di kiri, undangan di kanan ---------- */
 #side{display:none}
@@ -271,6 +290,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 
   <!-- We found love -->
   <section class="on-dark dark">
+    <i class="flora l" aria-hidden="true"></i><i class="flora r" aria-hidden="true"></i>
     <div class="card reveal">
       <div class="frame arch" data-photo="couple"></div>
       <div class="title">We Found Love</div>
@@ -284,6 +304,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
   <!-- Mempelai -->
   <section id="mempelai" class="dark">
     <i class="side l"></i><i class="side r"></i>
+    <i class="flora t l" aria-hidden="true"></i><i class="flora t r" aria-hidden="true"></i>
     <div class="reveal stack">
       <div class="title">Bride &amp; Groom</div>
       <p class="small">Bismillahirrahmanirrahim<br>Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
@@ -316,6 +337,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 
   <!-- Acara -->
   <section class="on-dark dark" style="padding-top:0">
+    <i class="flora l" aria-hidden="true"></i><i class="flora r" aria-hidden="true"></i>
     <div class="card reveal">
       <div class="monogram" data-t="mono" style="font-size:3.4rem"></div>
       <div class="title" style="margin-top:14px">Wedding Day</div>
@@ -348,6 +370,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 
   <!-- Amplop digital -->
   <section class="on-dark dark" id="gift">
+    <i class="flora l" aria-hidden="true"></i><i class="flora r" aria-hidden="true"></i>
     <div class="card soft reveal">
       <div class="title">Wedding Gift</div>
       <div class="rule"><i></i></div>
@@ -359,6 +382,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 
   <!-- RSVP & Ucapan -->
   <section class="on-dark dark" id="rsvp" style="padding-top:0">
+    <i class="flora l" aria-hidden="true"></i><i class="flora r" aria-hidden="true"></i>
     <div class="card soft reveal">
       <div class="title">RSVP &amp; Ucapan</div>
       <div class="rule"><i></i></div>
