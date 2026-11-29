@@ -223,7 +223,7 @@ form .btn{width:100%;justify-content:center;margin-top:22px}
 .stats div{flex:1;background:var(--krem-2);border:1px solid #e0d4b0;border-radius:14px;padding:10px 0}
 .stats b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--hijau)}
 .stats span{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase}
-#wishes{margin-top:18px;max-height:420px;overflow-y:auto;text-align:left;padding-right:4px}
+#wishes{margin-top:18px;max-height:420px;overflow-y:auto;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 6%,#000 92%,transparent);mask:linear-gradient(transparent,#000 6%,#000 92%,transparent);text-align:left;padding-right:4px}
 .wish{display:flex;gap:12px;align-items:flex-start;background:var(--krem-2);border:1px solid #e3d8b6;border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .wish .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-size:1rem;
   background:var(--hijau);color:var(--emas-2);border:1px solid var(--emas)}
@@ -687,6 +687,25 @@ $('#rsvpForm').addEventListener('submit', async e => {
     $('#formMsg').textContent = 'Terima kasih, ucapan Anda sudah terkirim 🤍';
     $('#fUcapan').value = '';
     loadWishes();
+
+// Daftar ucapan bergulir otomatis; berhenti sebentar kalau tamu menyentuh/menggulir sendiri
+(() => {
+  const box = $('#wishes');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let visible = false, pauseUntil = 0, pos = 0;
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(box);
+  const hold = ms => { pauseUntil = performance.now() + ms; pos = box.scrollTop; };
+  ['pointerdown', 'touchstart', 'wheel'].forEach(ev => box.addEventListener(ev, () => hold(4000), { passive: true }));
+  const step = now => {
+    const max = box.scrollHeight - box.clientHeight;
+    if (visible && max > 0 && now > pauseUntil) {
+      pos += 0.35; box.scrollTop = pos;
+      if (pos >= max) { hold(2000); setTimeout(() => { box.scrollTo({ top: 0, behavior: 'smooth' }); pos = 0; }, 1800); }
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+})();
   } catch { $('#formMsg').textContent = 'Gagal mengirim. Periksa koneksi lalu coba lagi.'; }
   $('#sendBtn').disabled = false;
 });
