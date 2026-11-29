@@ -116,6 +116,11 @@ section{position:relative;padding:72px 28px;text-align:center}
 .flock i::before{content:"";position:absolute;inset:0;border:1.4px solid #2a4334;border-color:#2a4334 transparent transparent;border-radius:50% 50% 0 0/100% 100% 0 0;
   -webkit-mask:linear-gradient(90deg,#000 45%,transparent 45% 55%,#000 55%);animation:wing .45s ease-in-out infinite alternate}
 .flock i:nth-child(2)::before{animation-delay:-.2s}.flock i:nth-child(3)::before{animation-delay:-.1s}.flock i:nth-child(4)::before{animation-delay:-.3s}.flock i:nth-child(5)::before{animation-delay:-.15s}
+/* kawanan yang terbang menjauh ke balik gunung (mengecil lalu hilang) & yang naik ke langit */
+.flock.away{top:49%;left:30%;width:70px;animation:away 18s ease-in infinite}
+.flock.up{top:47%;left:8%;width:80px;animation:up 22s ease-in-out infinite;animation-delay:-6s}
+@keyframes away{0%{transform:translate(0,0) scale(1);opacity:0}8%{opacity:1}70%{opacity:.9}100%{transform:translate(110px,-34px) scale(.25);opacity:0}}
+@keyframes up{0%{transform:translate(0,0) scale(1);opacity:0}10%{opacity:1}85%{opacity:.85}100%{transform:translate(170px,-260px) scale(.55);opacity:0}}
 @keyframes wing{to{transform:scaleY(.25) translateY(3px)}}
 @keyframes cross{0%{transform:translate(-110px,10px)}50%{transform:translate(200px,-8px)}100%{transform:translate(520px,6px)}}
 
@@ -310,8 +315,10 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
       <div class="label">The Wedding of</div>
       <div class="script" data-t="couple"></div>
     </div>
-        <div class="flock " aria-hidden="true"><i style="left:0px;top:14px;scale:1"></i><i style="left:16px;top:6px;scale:0.9"></i><i style="left:30px;top:18px;scale:1"></i><i style="left:46px;top:8px;scale:0.8"></i><i style="left:62px;top:20px;scale:0.9"></i></div>
+        <div class="flock " aria-hidden="true"><i style="left:0px;top:14px;scale:1"></i><i style="left:16px;top:6px;scale:0.9"></i><i style="left:30px;top:18px;scale:1"></i><i style="left:46px;top:8px;scale:0.8"></i><i style="left:62px;top:20px;scale:0.9"></i><i style="left:76px;top:10px;scale:0.8"></i><i style="left:40px;top:28px;scale:0.85"></i></div>
     <div class="flock b2" aria-hidden="true"><i style="left:0px;top:6px;scale:0.8"></i><i style="left:14px;top:12px;scale:0.7"></i><i style="left:28px;top:4px;scale:0.75"></i></div>
+    <div class="flock away" aria-hidden="true"><i style="left:0px;top:10px;scale:0.8"></i><i style="left:14px;top:4px;scale:0.7"></i><i style="left:26px;top:12px;scale:0.75"></i><i style="left:40px;top:2px;scale:0.65"></i></div>
+    <div class="flock up" aria-hidden="true"><i style="left:0px;top:20px;scale:0.9"></i><i style="left:18px;top:10px;scale:1"></i><i style="left:34px;top:22px;scale:0.85"></i><i style="left:50px;top:6px;scale:0.9"></i><i style="left:64px;top:16px;scale:0.8"></i><i style="left:30px;top:0px;scale:0.7"></i></div>
     <div class="fly" style="left:5%;top:90%"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M13 10C9 1 1 0 2 6s7 6 11 4C9 13 4 19 8 19s5-5 5-9zm0 0c4-9 12-10 11-4s-7 6-11 4c4 3 9 9 5 9s-5-5-5-9z" fill="#c9a253" stroke="#113826" stroke-width=".7"/></svg></div>
     <div class="fly r" style="left:86%;top:88%;animation-delay:-6s"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M13 10C9 1 1 0 2 6s7 6 11 4C9 13 4 19 8 19s5-5 5-9zm0 0c4-9 12-10 11-4s-7 6-11 4c4 3 9 9 5 9s-5-5-5-9z" fill="#e3c98b" stroke="#113826" stroke-width=".7"/></svg></div>
     <div class="hint">SCROLL ↓</div>
