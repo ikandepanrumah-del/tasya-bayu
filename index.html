@@ -174,7 +174,12 @@ body.opened #scene .hint{opacity:1}
 .cd div{border:1px solid rgba(201,162,83,.5);border-radius:14px;padding:12px 0}
 .cd b{display:block;font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.1;color:var(--emas-2);font-variant-numeric:tabular-nums}
 .cd span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase}
-.divider-bunga{position:relative;aspect-ratio:900/1083;margin:6px -28px -72px;background:url(img/pusat-u.webp) center bottom/100% auto no-repeat}
+.u-wrap{position:relative;z-index:3;margin:8px -28px -72px;aspect-ratio:1/1.685;background:url(img/pusat-u.webp) center top/140% auto no-repeat}
+.u-inner{position:absolute;top:13%;left:25%;right:25%;text-align:center}
+.u-inner .cd{grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.u-inner .cd div{background:rgba(10,36,24,.55);backdrop-filter:blur(2px);padding:10px 0}
+.u-inner .cd b{font-size:1.8rem}
+.u-inner .btn{padding:10px 14px;font-size:.66rem;letter-spacing:.12em}
 
 /* ---------- Acara ---------- */
 .day .script{font-size:3.6rem;color:var(--hijau)}
@@ -405,15 +410,19 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
     <div class="reveal" style="position:relative;z-index:3">
       <div class="label">Menghitung Hari</div>
       <div class="title" style="margin-top:8px">Counting The Days</div>
-      <div class="cd">
-        <div><b id="d">0</b><span>Hari</span></div>
-        <div><b id="h">00</b><span>Jam</span></div>
-        <div><b id="m">00</b><span>Menit</span></div>
-        <div><b id="s">00</b><span>Detik</span></div>
-      </div>
-      <a class="btn" id="calBtn" target="_blank" rel="noopener">Save The Date</a>
     </div>
-    <div class="divider-bunga" aria-hidden="true"></div>
+    <!-- hitung mundur dibingkai lengkungan bunga, di antara kedua payung -->
+    <div class="u-wrap">
+      <div class="u-inner reveal zoom">
+        <div class="cd">
+          <div><b id="d">0</b><span>Hari</span></div>
+          <div><b id="h">00</b><span>Jam</span></div>
+          <div><b id="m">00</b><span>Menit</span></div>
+          <div><b id="s">00</b><span>Detik</span></div>
+        </div>
+        <a class="btn" id="calBtn" target="_blank" rel="noopener">Save The Date</a>
+      </div>
+    </div>
   </section>
 
   <!-- Acara -->
