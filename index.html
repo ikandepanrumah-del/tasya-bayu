@@ -118,22 +118,12 @@ body.opened .tirai.r{transform:translateX(100%) scale(1.2)}
 .rise.l{left:-10%;background-image:url(img/bunga-l.webp);background-position:left bottom}
 .rise.r{right:-10%;background-image:url(img/bunga-r.webp);background-position:right bottom}
 body.opened .rise{opacity:1;transform:none}
-.nameframe{position:absolute;left:13%;right:13%;top:6%;z-index:4;text-align:center;color:var(--hijau);padding:30px 16px 46px;
-  border-radius:50%/42%;background:radial-gradient(ellipse at 50% 45%,#fdfaf1 55%,#f2e9d2);
-  border:1.5px solid var(--emas);box-shadow:0 0 0 7px rgba(250,246,234,.55),0 0 0 8.5px rgba(201,162,83,.55),0 18px 40px rgba(10,36,24,.28);
-  opacity:0;transform:scale(.82) translateY(24px);transition:opacity 1.3s 3.2s,transform 1.6s cubic-bezier(.2,.8,.2,1) 3.2s}
-.nameframe::before{content:"";position:absolute;inset:9px;border:2px dotted rgba(201,162,83,.75);border-radius:inherit;pointer-events:none}
-body.opened .nameframe{opacity:1;transform:none}
-.nameframe .mono{font-family:var(--script);font-size:2.6rem;color:var(--emas);line-height:1}
-.nameframe .mono small{font-size:.55em;margin:0 3px}
-.nameframe .label{color:#6f531a;font-size:.66rem;letter-spacing:.34em}
-.nameframe .nm{font-family:var(--display);font-size:2.25rem;line-height:1;letter-spacing:.04em;text-transform:uppercase}
-.nameframe .dan{font-family:var(--script);font-size:2.4rem;color:#9b7b35;line-height:1.05;margin:2px 0}
-.nameframe .rule{margin:10px auto;max-width:150px}
-.nameframe .dt{font-family:var(--display);font-size:.8rem;letter-spacing:.32em}
-.nameframe .sprig{position:absolute;bottom:-26px;width:38%;aspect-ratio:1/1;background:bottom/contain no-repeat;pointer-events:none}
-.nameframe .sprig.l{left:-14%;background-image:url(img/bunga-l.webp);background-position:left bottom}
-.nameframe .sprig.r{right:-14%;background-image:url(img/bunga-r.webp);background-position:right bottom}
+/* judul seperti desain awal: langsung di langit, muncul setelah hutan terbuka */
+.nametitle{position:absolute;top:7%;left:0;right:0;z-index:4;text-align:center;color:var(--hijau);
+  opacity:0;transform:translateY(22px);transition:opacity 1.4s 3s,transform 1.6s cubic-bezier(.2,.8,.2,1) 3s}
+body.opened .nametitle{opacity:1;transform:none}
+.nametitle .script{font-size:3.4rem;margin-top:4px}
+.nametitle .dt{font-family:var(--display);font-size:.8rem;letter-spacing:.32em;margin-top:8px}
 #scene .hint{opacity:0;transition:opacity 1s 4.4s}
 body.opened #scene .hint{opacity:1}
 @keyframes kenburns{to{transform:scale(1.1) translateY(-2%)}}
@@ -357,16 +347,10 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
   <!-- Pembuka: pemandangan rumah adat -->
   <section id="scene">
     <div class="bg"></div>
-    <div class="nameframe">
-      <div class="mono" data-t="mono"></div>
-      <div class="rule"><i></i></div>
+    <div class="nametitle">
       <div class="label">The Wedding of</div>
-      <div class="nm" data-t="bride" style="margin-top:10px"></div>
-      <div class="dan">dan</div>
-      <div class="nm" data-t="groom"></div>
-      <div class="rule"><i></i></div>
+      <div class="script" data-t="couple"></div>
       <div class="dt" data-t="dateShort"></div>
-      <i class="sprig l" aria-hidden="true"></i><i class="sprig r" aria-hidden="true"></i>
     </div>
     <i class="rise l" aria-hidden="true"></i><i class="rise r" aria-hidden="true"></i>
     <i class="tirai l" aria-hidden="true"></i><i class="tirai r" aria-hidden="true"></i>
