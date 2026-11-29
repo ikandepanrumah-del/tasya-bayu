@@ -746,14 +746,17 @@ document.querySelectorAll('.petals').forEach(box => {
 });
 const audio = $('#music');
 if (DATA.music) { audio.preload = 'metadata'; audio.src = DATA.music; audio.addEventListener('loadedmetadata', () => $('#musicBtn').style.display = 'block'); }
-const setPlaying = on => { on ? audio.play().catch(() => {}) : audio.pause(); $('#musicBtn').classList.toggle('spin', on); };
+const setPlaying = on => {
+  if (on) audio.play().then(() => $('#musicBtn').classList.add('spin')).catch(() => {});
+  else { audio.pause(); $('#musicBtn').classList.remove('spin'); }
+};
 $('#musicBtn').addEventListener('click', () => setPlaying(audio.paused));
 $('#openBtn').addEventListener('click', () => {
   scrollTo(0, 0);
   $('#cover').classList.add('open');
   document.body.classList.remove('locked');
   document.body.classList.add('opened');
-  if (DATA.music && audio.readyState > 0) setPlaying(true);
+  if (DATA.music) setPlaying(true);
 });
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
