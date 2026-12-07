@@ -656,10 +656,10 @@ $('#calBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE
 /* ---------- RSVP & ucapan ---------- */
 const LS = 'ucapan-' + T.couple;
 const SAMPLE = [
-  { nama:'Nur Aisyah', hadir:'Hadir', ucapan:'MasyaAllah cantik sekali undangannya. Selamat ya kak Tasya & Bayu, semoga jadi keluarga yang penuh cinta dan keberkahan 🤍', waktu:'2026-12-08T10:42:00+07:00' },
-  { nama:'Dimas Pratama', hadir:'Tidak Hadir', ucapan:'Mohon maaf belum bisa hadir. Selamat Bayu & Tasya, semoga lancar sampai hari H dan langgeng selamanya!', waktu:'2026-12-08T09:17:00+07:00' },
-  { nama:'Keluarga Besar H. Ahmad', hadir:'Hadir', ucapan:'Selamat menempuh hidup baru. Semoga rumah tangganya selalu dilimpahi rahmat, sakinah, mawaddah, warahmah.', waktu:'2026-12-08T08:05:00+07:00' },
-  { nama:'Rina Amelia', hadir:'Hadir', ucapan:'Barakallahu lakuma wa baraka alaikuma wa jama\'a bainakuma fii khair. Bahagia selalu ya kalian berdua ✨', waktu:'2026-12-08T07:12:00+07:00' }
+  { nama:'Nur Aisyah', hadir:'Hadir', ucapan:'MasyaAllah cantik sekali undangannya. Selamat ya kak Tasya & Bayu, semoga jadi keluarga yang penuh cinta dan keberkahan 🤍', waktu:'2026-12-07T19:48:00+07:00' },
+  { nama:'Dimas Pratama', hadir:'Tidak Hadir', ucapan:'Mohon maaf belum bisa hadir. Selamat Bayu & Tasya, semoga lancar sampai hari H dan langgeng selamanya!', waktu:'2026-12-07T17:30:00+07:00' },
+  { nama:'Keluarga Besar H. Ahmad', hadir:'Hadir', ucapan:'Selamat menempuh hidup baru. Semoga rumah tangganya selalu dilimpahi rahmat, sakinah, mawaddah, warahmah.', waktu:'2026-12-07T13:05:00+07:00' },
+  { nama:'Rina Amelia', hadir:'Hadir', ucapan:'Barakallahu lakuma wa baraka alaikuma wa jama\'a bainakuma fii khair. Bahagia selalu ya kalian berdua ✨', waktu:'2026-12-07T09:12:00+07:00' }
 ];
 const localGet = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
 const localAdd = w => { try { localStorage.setItem(LS, JSON.stringify([w, ...localGet()])); } catch {} };
