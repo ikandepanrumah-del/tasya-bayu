@@ -58,8 +58,8 @@ section{position:relative;padding:72px 28px;text-align:center}
 
 /* Pita songket */
 /* Pita songket menumpang di antara dua bagian, tanpa latar sendiri */
-.band{position:relative;z-index:5;height:38px;margin:-19px 0;background:url(img/songket-band.webp) left center/auto 100% repeat-x;pointer-events:none}
-.side{position:absolute;top:0;bottom:0;width:30px;background:url(img/songket-side.webp) center top/100% auto repeat-y;z-index:1}
+.band{position:relative;z-index:5;height:54px;margin:-27px 0;background:url(img/rebung-band.webp) left bottom/auto 100% repeat-x;pointer-events:none}
+.side{position:absolute;top:0;bottom:0;width:34px;background:url(img/rebung-side.webp) center top/100% auto repeat-y;z-index:1}
 .side.l{left:0}.side.r{right:0;transform:scaleX(-1)}
 
 /* Garis pemisah emas dengan belah ketupat */
@@ -85,7 +85,7 @@ section{position:relative;padding:72px 28px;text-align:center}
 /* ---------- COVER ---------- */
 #cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;background:#0b2619;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
 #cover.open{transform:translateY(100%)}
-#cover .inner{width:100%;max-width:480px;position:relative;overflow:hidden;background:url(img/scene.webp) center/cover}
+#cover .inner{width:100%;max-width:480px;position:relative;overflow:hidden;background:url(img/scene-sjk.webp) center/cover}
 /* kartu kapsul seperti contoh: isi di tengah, bunga + payung menumpuk di bawah */
 #cover .panel{position:absolute;left:9%;right:9%;top:50%;translate:0 -54%;height:min(78%,600px);border-radius:999px;background:var(--hijau);border:2px solid var(--emas);
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px 10%;text-align:center;color:var(--krem);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -102,7 +102,7 @@ section{position:relative;padding:72px 28px;text-align:center}
 
 /* ---------- PEMBUKA (pemandangan) ---------- */
 #scene{padding:0;height:100svh;min-height:560px;max-height:900px;overflow:hidden;background:#d7e0c5}
-#scene .bg{position:absolute;inset:0;background:url(img/scene.webp) center bottom/cover;animation:kenburns 24s ease-in-out infinite alternate}
+#scene .bg{position:absolute;inset:0;background:url(img/scene-sjk.webp) center bottom/cover;animation:kenburns 24s ease-in-out infinite alternate}
 #scene .hint{position:absolute;left:0;right:0;bottom:22px;color:var(--hijau);font-family:var(--display);font-size:.7rem;letter-spacing:.3em;animation:bob 2s infinite}
 /* ---------- Animasi buka undangan: tirai hutan terbuka -> rumah -> bunga naik -> bingkai nama ---------- */
 #scene .bg{scale:1.75;transform-origin:50% 74%;transition:scale 5.2s cubic-bezier(.45,.05,.2,1) .9s}
@@ -122,7 +122,8 @@ body.opened .rise{opacity:1;transform:none}
 .nametitle{position:absolute;top:7%;left:0;right:0;z-index:4;text-align:center;color:var(--hijau);
   opacity:0;transform:translateY(22px);transition:opacity 1.4s 3s,transform 1.6s cubic-bezier(.2,.8,.2,1) 3s}
 body.opened .nametitle{opacity:1;transform:none}
-.nametitle .script{font-size:3.4rem;margin-top:4px}
+.nametitle .script{font-size:3.6rem;margin-top:4px;line-height:1}
+.nametitle .amp-s{font-family:var(--script);font-size:2rem;color:#9b7b35;line-height:1;margin:2px 0}
 .nametitle .dt{font-family:var(--display);font-size:.8rem;letter-spacing:.32em;margin-top:8px}
 #scene .hint{opacity:0;transition:opacity 1s 4.4s}
 body.opened #scene .hint{opacity:1}
@@ -162,6 +163,7 @@ body.opened #scene .hint{opacity:1}
 .person .script{font-size:3rem;color:var(--emas-2)}
 .person .full{font-family:var(--display);font-size:1.25rem;line-height:1.35;color:#fff;text-wrap:balance}
 .person .ortu{font-size:.88rem;opacity:.9;margin-top:10px;text-wrap:balance}
+.person .ig{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--emas);border-radius:999px;color:var(--emas-2);font-size:.8rem;text-decoration:none}
 .amp{font-family:var(--script);font-size:4rem;color:var(--emas);margin:28px 0 0}
 .family{margin-top:40px}
 .family ul{list-style:none;margin-top:10px}
@@ -174,7 +176,7 @@ body.opened #scene .hint{opacity:1}
 .cd div{border:1px solid rgba(201,162,83,.5);border-radius:14px;padding:12px 0}
 .cd b{display:block;font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.1;color:var(--emas-2);font-variant-numeric:tabular-nums}
 .cd span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase}
-.u-wrap{position:relative;z-index:3;margin:8px -28px -72px;aspect-ratio:1/1.685;background:url(img/pusat-u.webp) center top/140% auto no-repeat}
+.u-wrap{position:relative;z-index:3;margin:8px -28px -72px;aspect-ratio:1/1.685;background:url(img/pusat-sirih.webp) center top/140% auto no-repeat}
 .u-inner{position:absolute;top:13%;left:25%;right:25%;text-align:center}
 .u-inner .cd{grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
 .u-inner .cd div{background:rgba(10,36,24,.55);backdrop-filter:blur(2px);padding:10px 0}
@@ -193,7 +195,7 @@ body.opened #scene .hint{opacity:1}
 /* ---------- Galeri ---------- */
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}
 .gallery .frame{margin:0;width:100%;aspect-ratio:3/4;border-radius:14px;border-width:1px;cursor:zoom-in}
-.gallery .frame:nth-child(3n+1){grid-column:span 2;aspect-ratio:4/3}
+.gallery .frame:nth-child(3n+1),.gallery .frame:last-child:nth-child(3n+2){grid-column:span 2;aspect-ratio:4/3}
 .gallery .frame span{font-size:2.4rem}
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
 #lightbox.show{display:flex}
@@ -253,10 +255,10 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 /* Satu lapis latar tetap di belakang layar: tidak terpotong per bagian & tidak diperbesar */
 .wrap,.dark{background:transparent}
 #backdrop{position:fixed;top:0;bottom:0;left:50%;width:min(480px,100%);transform:translateX(-50%);z-index:-1;
-  background:var(--hijau) url(img/bg-dark.webp) center bottom/cover}
+  background:var(--hijau) url(img/bg-dark-sjk.webp) center bottom/cover}
 .card{background:var(--krem) url(img/bg-cream.webp) center/cover}
 #penutup{background:var(--krem) url(img/bg-cream-top.webp) center top/100% auto no-repeat;padding:72px 44px 0}
-#penutup .art{position:relative;z-index:3;margin:14px -44px 0;aspect-ratio:1024/1017;background:url(img/penutup-hd.webp) center bottom/100% auto no-repeat}
+#penutup .art{position:relative;z-index:3;margin:14px -44px 0;aspect-ratio:1024/951;background:url(img/penutup-sjk.webp) center bottom/100% auto no-repeat}
 #penutup .flora{z-index:4;bottom:-6px;width:58%;max-width:270px}
 #penutup .flora.l{left:-34px}#penutup .flora.r{right:-34px}
 #penutup .flora.mid{bottom:auto;top:44%;width:24%;opacity:.9}
@@ -296,7 +298,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 /* ---------- Desktop: pemandangan di kiri, undangan di kanan ---------- */
 #side{display:none}
 @media (min-width:900px){
-  #side{display:flex;position:fixed;left:0;top:0;bottom:0;right:480px;flex-direction:column;justify-content:flex-end;padding:64px;color:#fff;overflow:hidden;background:url(img/scene.webp) center/cover}
+  #side{display:flex;position:fixed;left:0;top:0;bottom:0;right:480px;flex-direction:column;justify-content:flex-end;padding:64px;color:#fff;overflow:hidden;background:url(img/scene-sjk.webp) center/cover}
   #side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,56,38,0) 30%,rgba(17,56,38,.85))}
   #side>*{position:relative;z-index:1}
   #side .script{font-size:5rem;color:var(--emas-2)}
@@ -365,7 +367,9 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
     <div class="bg"></div>
     <div class="nametitle">
       <div class="label">The Wedding of</div>
-      <div class="script" data-t="couple"></div>
+      <div class="script" data-t="bride"></div>
+      <div class="amp-s">&amp;</div>
+      <div class="script" data-t="groom" style="margin-top:0"></div>
       <div class="dt" data-t="dateShort"></div>
     </div>
     <i class="rise l" aria-hidden="true"></i><i class="rise r" aria-hidden="true"></i>
@@ -398,7 +402,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
     <div class="reveal stack">
       <div class="title">Bride &amp; Groom</div>
       <p class="small">Bismillahirrahmanirrahim<br>Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
-      <p class="lead">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+      <p class="lead" style="font-size:.84rem">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
     </div>
     <div id="people"></div>
     <div class="family reveal" id="family">
@@ -467,8 +471,11 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
       <div class="title">Wedding Gift</div>
       <div class="rule"><i></i></div>
       <p class="lead">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Bagi yang berhalangan hadir dan ingin memberikan tanda kasih, dapat melalui amplop digital berikut:</p>
-      <div id="banks"></div>
-      <div id="giftAddr"></div>
+      <button class="btn green" id="giftBtn" type="button" style="margin-top:20px">Kirim Hadiah</button>
+      <div id="giftBox" hidden>
+        <div id="banks"></div>
+        <div id="giftAddr"></div>
+      </div>
     </div>
   </section>
 
@@ -531,14 +538,14 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 <script>
 /* ======================= EDIT DATA UNDANGAN ======================= */
 const DATA = {
-  bride: { nick:"Tasya", full:"Sitti Fachtin Shuraha, S.T.", photo:"foto/wanita.jpg",
+  bride: { nick:"Tasya", full:"Sitti Fachtin Shuraha, S.T.", photo:"foto/wanita.webp", ig:"tasyaaferi",
            parents:"Putri dari Bapak H. Ferialdi, SKM., M.Si (Alm)<br>& Ibu Hj. Sitti Budhiany Mulyaty, S.S" },
-  groom: { nick:"Bayu", full:"Ar. Muhammad Bayu Budiman, S.Ars., IAI", photo:"foto/pria.jpg",
+  groom: { nick:"Bayu", full:"Ar. Muhammad Bayu Budiman, S.Ars., IAI", photo:"foto/pria.webp", ig:"mbayubudiman",
            parents:"Putra dari Bapak Ir. H. Muhamad Amin, M.Eng<br>& Ibu Ir. Hj. Dwi Handayani" },
-  date: "2026-12-19T08:00:00+07:00",       // TODO: jam akad belum dikirim klien
+  date: "2026-12-19T09:00:00+07:00",
   events: [
-    { name:"Akad Nikah", time:"Pukul — WIB (menyusul)" },
-    { name:"Resepsi Pernikahan", time:"Pukul — WIB (menyusul)" }
+    { name:"Akad Nikah", time:"Pukul 09.00 – 10.30 WIB" },
+    { name:"Resepsi Pernikahan", time:"Pukul 12.30 – 16.00 WIB" }
   ],
   venue: { name:"New Hollywood Hotel", addr:"Jl. Kuantan Raya No. 120, Sekip, Kec. Limapuluh, Kota Pekanbaru, Riau" },
   family: {
@@ -551,14 +558,12 @@ const DATA = {
       ["H. U. Soemartono (Alm) & Hj. Kartini (Almh)", "Kakek & Nenek"]
     ]
   },
-  photos: { couple:"foto/couple.jpg", closing:"foto/penutup.jpg" },
-  gallery: ["foto/g1.jpg","foto/g2.jpg","foto/g3.jpg","foto/g4.jpg","foto/g5.jpg","foto/g6.jpg"],
-  // TODO: rekening asli dari klien. Format: { bank, no, name }
+  photos: { couple:"foto/couple.webp", closing:"foto/penutup.webp" },
+  gallery: ["foto/g1.webp","foto/g2.webp","foto/g3.webp","foto/g4.webp","foto/g5.webp"],
   banks: [
-    { bank:"BCA",     no:"0000000000", name:"Sitti Fachtin Shuraha" },
-    { bank:"Mandiri", no:"0000000000", name:"Muhammad Bayu Budiman" }
+    { bank:"BCA", no:"8455784090", name:"Sitti Fachtin Shuraha" }
   ],
-  giftAddress: "",   // alamat kirim kado (opsional)
+  giftAddress: "Jl. Balam Sakti No. 9 Binawidya, Pekanbaru 28293",
   // URL Web App Google Apps Script untuk menyimpan RSVP & ucapan (lihat apps-script.gs).
   // Kosong = ucapan hanya tersimpan di HP pengirim (mode preview).
   sheetURL: "",
@@ -599,6 +604,7 @@ const person = (p, side) => `<div class="person reveal ${side}">
   <div class="script">${esc(p.nick)}</div>
   <div class="full">${esc(p.full)}</div>
   <div class="ortu">${p.parents}</div>
+  ${p.ig ? `<a class="ig" href="https://instagram.com/${esc(p.ig)}" target="_blank" rel="noopener">@${esc(p.ig)}</a>` : ''}
 </div>`;
 $('#people').innerHTML = person(B, 'left') + '<div class="amp reveal zoom">&amp;</div>' + person(G, 'right');
 
@@ -620,7 +626,8 @@ $('#gallery').addEventListener('click', e => {
 });
 $('#lightbox').addEventListener('click', () => $('#lightbox').classList.remove('show'));
 
-// Amplop digital
+// Amplop digital (disembunyikan sampai tombol Kirim Hadiah diklik)
+$('#giftBtn').addEventListener('click', () => { $('#giftBox').hidden = false; $('#giftBtn').hidden = true; });
 $('#banks').innerHTML = DATA.banks.map(b => `<div class="bank">
   <div class="nm">${esc(b.bank)}</div><div class="no">${esc(b.no)}</div><div class="small">a.n. ${esc(b.name)}</div>
   <button class="copy" data-copy="${esc(b.no)}">Salin No. Rekening</button></div>`).join('');
@@ -748,7 +755,7 @@ function wind(host, src, alignY) {
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); };
   const load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
-  Promise.all([load(src), load('img/wind-mask.png')]).then(([im, mk]) => {
+  Promise.all([load(src), load('img/wind-mask-sjk.png')]).then(([im, mk]) => {
     tex(0, im); tex(1, mk);
     gl.uniform1i(U('img'), 0); gl.uniform1i(U('msk'), 1);
     gl.uniform2f(U('isz'), im.naturalWidth, im.naturalHeight); gl.uniform1f(U('ay'), alignY);
@@ -764,10 +771,10 @@ function wind(host, src, alignY) {
     frame(0);
   }).catch(() => cv.remove());
 }
-wind($('#backdrop'), 'img/bg-dark.webp', 1);
-wind($('#scene .bg'), 'img/scene.webp', 1);
-wind($('#cover .inner'), 'img/scene.webp', .5);
-if (matchMedia('(min-width:900px)').matches) wind($('#side'), 'img/scene.webp', .5);
+wind($('#backdrop'), 'img/bg-dark-sjk.webp', 1);
+wind($('#scene .bg'), 'img/scene-sjk.webp', 1);
+wind($('#cover .inner'), 'img/scene-sjk.webp', .5);
+if (matchMedia('(min-width:900px)').matches) wind($('#side'), 'img/scene-sjk.webp', .5);
 
 /* ---------- Animasi ---------- */
 document.querySelectorAll('.petals').forEach(box => {
