@@ -58,8 +58,8 @@ section{position:relative;padding:72px 28px;text-align:center}
 
 /* Pita songket */
 /* Pita songket menumpang di antara dua bagian, tanpa latar sendiri */
-.band{position:relative;z-index:5;height:54px;margin:-27px 0;background:url(img/rebung-band.webp) left bottom/auto 100% repeat-x;pointer-events:none}
-.side{position:absolute;top:0;bottom:0;width:34px;background:url(img/rebung-side.webp) center top/100% auto repeat-y;z-index:1}
+.band{position:relative;z-index:5;height:58px;margin:-29px 0;background:url(img/rebung2-band.webp) left bottom/auto 100% repeat-x;pointer-events:none}
+.side{position:absolute;top:0;bottom:0;width:40px;background:url(img/rebung2-side.webp) center top/100% auto repeat-y;z-index:1}
 .side.l{left:0}.side.r{right:0;transform:scaleX(-1)}
 
 /* Garis pemisah emas dengan belah ketupat */
@@ -85,7 +85,7 @@ section{position:relative;padding:72px 28px;text-align:center}
 /* ---------- COVER ---------- */
 #cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;background:#0b2619;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
 #cover.open{transform:translateY(100%)}
-#cover .inner{width:100%;max-width:480px;position:relative;overflow:hidden;background:url(img/scene-sjk.webp) center/cover}
+#cover .inner{width:100%;max-width:480px;position:relative;overflow:hidden;background:url(img/scene-sjk2.webp) center/cover}
 /* kartu kapsul seperti contoh: isi di tengah, bunga + payung menumpuk di bawah */
 #cover .panel{position:absolute;left:9%;right:9%;top:50%;translate:0 -54%;height:min(78%,600px);border-radius:999px;background:var(--hijau);border:2px solid var(--emas);
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px 10%;text-align:center;color:var(--krem);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -102,7 +102,7 @@ section{position:relative;padding:72px 28px;text-align:center}
 
 /* ---------- PEMBUKA (pemandangan) ---------- */
 #scene{padding:0;height:100svh;min-height:560px;max-height:900px;overflow:hidden;background:#d7e0c5}
-#scene .bg{position:absolute;inset:0;background:url(img/scene-sjk.webp) center bottom/cover;animation:kenburns 24s ease-in-out infinite alternate}
+#scene .bg{position:absolute;inset:0;background:url(img/scene-sjk2.webp) center bottom/cover;animation:kenburns 24s ease-in-out infinite alternate}
 #scene .hint{position:absolute;left:0;right:0;bottom:22px;color:var(--hijau);font-family:var(--display);font-size:.7rem;letter-spacing:.3em;animation:bob 2s infinite}
 /* ---------- Animasi buka undangan: tirai hutan terbuka -> rumah -> bunga naik -> bingkai nama ---------- */
 #scene .bg{scale:1.75;transform-origin:50% 74%;transition:scale 5.2s cubic-bezier(.45,.05,.2,1) .9s}
@@ -255,10 +255,10 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 /* Satu lapis latar tetap di belakang layar: tidak terpotong per bagian & tidak diperbesar */
 .wrap,.dark{background:transparent}
 #backdrop{position:fixed;top:0;bottom:0;left:50%;width:min(480px,100%);transform:translateX(-50%);z-index:-1;
-  background:var(--hijau) url(img/bg-dark-sjk.webp) center bottom/cover}
+  background:var(--hijau) url(img/bg-dark-sjk2.webp) center bottom/cover}
 .card{background:var(--krem) url(img/bg-cream.webp) center/cover}
-#penutup{background:var(--krem) url(img/bg-cream-top.webp) center top/100% auto no-repeat;padding:72px 44px 0}
-#penutup .art{position:relative;z-index:3;margin:14px -44px 0;aspect-ratio:1024/951;background:url(img/penutup-sjk.webp) center bottom/100% auto no-repeat}
+#penutup{background:var(--krem) url(img/bg-cream-top2.webp) center top/100% auto no-repeat;padding:72px 44px 0}
+#penutup .art{position:relative;z-index:3;margin:14px -44px 0;aspect-ratio:1024/994;background:url(img/penutup-sjk2.webp) center bottom/100% auto no-repeat}
 #penutup .flora{z-index:4;bottom:-6px;width:58%;max-width:270px}
 #penutup .flora.l{left:-34px}#penutup .flora.r{right:-34px}
 #penutup .flora.mid{bottom:auto;top:44%;width:24%;opacity:.9}
@@ -298,7 +298,7 @@ footer{background:var(--hijau);color:var(--emas);font-family:var(--display);font
 /* ---------- Desktop: pemandangan di kiri, undangan di kanan ---------- */
 #side{display:none}
 @media (min-width:900px){
-  #side{display:flex;position:fixed;left:0;top:0;bottom:0;right:480px;flex-direction:column;justify-content:flex-end;padding:64px;color:#fff;overflow:hidden;background:url(img/scene-sjk.webp) center/cover}
+  #side{display:flex;position:fixed;left:0;top:0;bottom:0;right:480px;flex-direction:column;justify-content:flex-end;padding:64px;color:#fff;overflow:hidden;background:url(img/scene-sjk2.webp) center/cover}
   #side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,56,38,0) 30%,rgba(17,56,38,.85))}
   #side>*{position:relative;z-index:1}
   #side .script{font-size:5rem;color:var(--emas-2)}
@@ -753,7 +753,7 @@ function wind(host, src, alignY) {
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); };
   const load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
-  Promise.all([load(src), load('img/wind-mask-sjk.png')]).then(([im, mk]) => {
+  Promise.all([load(src), load('img/wind-mask-sjk2.png')]).then(([im, mk]) => {
     tex(0, im); tex(1, mk);
     gl.uniform1i(U('img'), 0); gl.uniform1i(U('msk'), 1);
     gl.uniform2f(U('isz'), im.naturalWidth, im.naturalHeight); gl.uniform1f(U('ay'), alignY);
@@ -769,10 +769,10 @@ function wind(host, src, alignY) {
     frame(0);
   }).catch(() => cv.remove());
 }
-wind($('#backdrop'), 'img/bg-dark-sjk.webp', 1);
-wind($('#scene .bg'), 'img/scene-sjk.webp', 1);
-wind($('#cover .inner'), 'img/scene-sjk.webp', .5);
-if (matchMedia('(min-width:900px)').matches) wind($('#side'), 'img/scene-sjk.webp', .5);
+wind($('#backdrop'), 'img/bg-dark-sjk2.webp', 1);
+wind($('#scene .bg'), 'img/scene-sjk2.webp', 1);
+wind($('#cover .inner'), 'img/scene-sjk2.webp', .5);
+if (matchMedia('(min-width:900px)').matches) wind($('#side'), 'img/scene-sjk2.webp', .5);
 
 /* ---------- Animasi ---------- */
 document.querySelectorAll('.petals').forEach(box => {
