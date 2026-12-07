@@ -94,7 +94,7 @@ section{position:relative;padding:72px 28px;text-align:center}
 .cflora.l{left:-12%;background-image:url(img/bunga-l.webp);background-position:left bottom;transform-origin:bottom left}
 .cflora.r{right:-12%;background-image:url(img/bunga-r.webp);background-position:right bottom;transform-origin:bottom right;animation-delay:-3s}
 .monogram{font-family:var(--script);font-size:4.2rem;color:var(--emas);line-height:1}
-.monogram small{font-size:.5em;vertical-align:middle;margin:0 4px}
+.monogram img{height:1.35em;width:auto;display:inline-block}
 #cover .names{font-family:var(--display);font-size:2rem;color:var(--emas-2);text-transform:uppercase;letter-spacing:.03em;margin:10px 0 6px}
 #cover .guest{margin:26px 0 16px}
 #cover .guest b{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem;margin-top:4px;color:#fff}
@@ -565,7 +565,7 @@ const DATA = {
   // URL Web App Google Apps Script untuk menyimpan RSVP & ucapan (lihat apps-script.gs).
   // Kosong = ucapan hanya tersimpan di HP pengirim (mode preview).
   sheetURL: "",
-  music: "musik.mp3"  // taruh file lagu bernama musik.mp3 di folder undangan; tombol musik muncul otomatis
+  music: "gincu-merah-muda.mp3"  // taruh file lagu bernama musik.mp3 di folder undangan; tombol musik muncul otomatis
 };
 /* ================================================================= */
 
@@ -583,7 +583,7 @@ const T = {
   venueName: DATA.venue.name, venueAddr: DATA.venue.addr
 };
 document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T[el.dataset.t] ?? ''; });
-document.querySelectorAll('[data-t=mono]').forEach(el => el.innerHTML = `${esc(B.nick[0])}<small>&amp;</small>${esc(G.nick[0])}`);
+document.querySelectorAll('[data-t=mono]').forEach(el => el.innerHTML = '<img src="img/logo-tb-gold.png" alt="Logo Tasya &amp; Bayu">');
 document.title = 'Undangan ' + T.couple;
 
 // Bingkai foto: inisial di belakang, foto di depan (hilang kalau file belum ada)
