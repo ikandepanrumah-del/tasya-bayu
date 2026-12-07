@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kirim Undangan · Tasya & Bayu</title>
+<style>
+:root{--hijau:#113826;--krem:#f3ecda;--emas:#c9a253;--ink:#22342a;--muted:#5d6b60}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;background:var(--krem);color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:24px 16px 60px}
+h1{font:600 1.35rem Georgia,serif;color:var(--hijau);margin:0 0 4px}
+p.sub{margin:0 0 20px;color:var(--muted);font-size:.9rem}
+label{display:block;font-weight:600;margin:18px 0 6px}
+.hint{font-weight:400;color:var(--muted);font-size:.82rem}
+textarea{width:100%;padding:10px 12px;border:1px solid #d6cdb4;border-radius:10px;font:inherit;background:#fff;resize:vertical}
+button,.btn{font:inherit;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--hijau);color:#fff;margin-top:14px}
+.list{margin-top:22px;display:grid;gap:12px}
+.card{background:#fff;border:1px solid #e3dac2;border-radius:12px;padding:12px 14px}
+.card b{color:var(--hijau)}
+.card .url{font-size:.8rem;color:var(--muted);word-break:break-all;margin:2px 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.wa{background:#1f9d55;color:#fff}
+.copy{background:var(--krem);color:var(--ink);border:1px solid #d6cdb4}
+.card.sent{opacity:.55}
+.count{margin-top:18px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Kirim Undangan Tasya & Bayu</h1>
+<p class="sub">Tempel daftar tamu, nanti tiap tamu dapat pesan + link dengan namanya sendiri.</p>
+
+<label for="names">Daftar tamu <span class="hint">satu baris satu tamu. Kalau ada nomor WA, tulis setelah tanda | (contoh: Bapak Ahmad &amp; Keluarga | 08123456789)</span></label>
+<textarea id="names" rows="7" placeholder="Bapak Ahmad & Keluarga | 08123456789&#10;Rina Amelia&#10;Keluarga Besar H. Syamsuddin | 0812xxxxxxx"></textarea>
+
+<label for="tpl">Isi pesan <span class="hint">{nama} = nama tamu, {link} = link undangan</span></label>
+<textarea id="tpl" rows="14"></textarea>
+
+<button class="primary" id="go">Buat pesan</button>
+<div class="count" id="count"></div>
+<div class="list" id="list"></div>
+</main>
+<script>
+const BASE = 'https://tasyabayubesanding.online/';
+const DEFAULT_TPL = `Assalamualaikum Warahmatullahi Wabarakatuh
+
+Bismillahirrahmanirrahim,
+Dengan memohon Rahmat dan Ridho Allah SWT, insyaAllah kami akan melangsungkan pernikahan pada *Sabtu, 19 Desember 2026*.
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *{nama}* untuk menghadiri acara pernikahan kami.
+
+Info lengkap acara bisa dilihat di link berikut:
+{link}
+
+Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Mohon maaf apabila terdapat kesalahan penulisan nama dan gelar.
+
+Wassalamualaikum Warahmatullahi Wabarakatuh
+
+Kami yang berbahagia,
+*Tasya & Bayu*`;
+
+const $ = s => document.querySelector(s);
+const tpl = $('#tpl'), names = $('#names');
+tpl.value = localStorage.getItem('tb_tpl') || DEFAULT_TPL;
+names.value = localStorage.getItem('tb_names') || '';
+
+// 08xx / +62xx / 62xx -> 62xx; selain itu kosong (WA pilih kontak sendiri)
+const phone = s => { let d = (s || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '62' + d.slice(1); return d.length >= 10 ? d : ''; };
+
+function build() {
+  localStorage.setItem('tb_tpl', tpl.value);
+  localStorage.setItem('tb_names', names.value);
+  const list = $('#list'); list.innerHTML = '';
+  const rows = names.value.split('\n').map(l => l.trim()).filter(Boolean);
+  rows.forEach(line => {
+    const [nama, no = ''] = line.split('|').map(s => s.trim());
+    if (!nama) return;
+    const link = BASE + '?to=' + encodeURIComponent(nama);
+    const msg = tpl.value.split('{nama}').join(nama).split('{link}').join(link);
+    const wa = 'https://wa.me/' + phone(no) + '?text=' + encodeURIComponent(msg);
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = '<b></b><div class="url"></div><div class="row"><a class="btn wa" target="_blank" rel="noopener">Kirim WA</a><button class="copy" data-k="msg">Salin pesan</button><button class="copy" data-k="link">Salin link</button></div>';
+    card.querySelector('b').textContent = nama + (phone(no) ? ' · ' + no : '');
+    card.querySelector('.url').textContent = link;
+    const a = card.querySelector('.wa'); a.href = wa;
+    a.onclick = () => card.classList.add('sent');
+    card.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
+      await navigator.clipboard.writeText(b.dataset.k === 'msg' ? msg : link);
+      const t = b.textContent; b.textContent = 'Tersalin ✓'; setTimeout(() => b.textContent = t, 1500);
+    });
+    list.appendChild(card);
+  });
+  $('#count').textContent = rows.length ? rows.length + ' tamu' : '';
+}
+$('#go').onclick = build;
+if (names.value) build();
+</script>
+</body>
+</html>
