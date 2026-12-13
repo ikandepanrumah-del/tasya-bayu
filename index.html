@@ -610,7 +610,7 @@ $('#people').innerHTML = person(B, 'left') + '<div class="amp reveal zoom">&amp;
 
 // Turut mengundang
 $('#family').insertAdjacentHTML('beforeend', Object.entries(DATA.family).map(([side, list]) =>
-  `<div class="label">${esc(side)}</div><ul>${list.map(([n, r]) => `<li>${esc(n)}<small>${esc(r)}</small></li>`).join('')}</ul>`).join(''));
+  `<div class="label">${esc(side)}</div><ul>${list.map(([n, r]) => `<li>${n.split(' & ').map(p => esc(p).replace(/ \((Almh?)\)/, ' ($1)')).join('<br>& ')}<small>${esc(r)}</small></li>`).join('')}</ul>`).join(''));
 
 // Acara
 $('#events').innerHTML = DATA.events.map((e, i) => `${i ? '<div class="rule" style="max-width:90px"><i></i></div>' : ''}
